@@ -7,7 +7,7 @@ Product development started 2025-01-06. Initial implementation evidence is appen
 ### Problem
 
 The first end-to-end workload matrix (SQLite comparator included, see the
-workspace report `strata-v0.1.0.md`) showed per-write cost growing with
+workspace report `geode-v0.1.0.md`) showed per-write cost growing with
 dataset size: 400 µs for a single buffered overwrite and 45 ms for a
 100-mutation batch at 20,000 entries, roughly 20× slower than SQLite. The
 cause was the copy-on-write publication model: every `write()` copied the

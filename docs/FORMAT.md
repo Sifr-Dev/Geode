@@ -4,7 +4,7 @@ All integers are unsigned-length fields encoded little-endian unless stated othe
 
 ## WAL
 
-`STRWAL1\n` magic, followed by frames:
+`GEOWAL1\n` magic, followed by frames:
 
 - `u32 payloadLength`
 - `u32 mutationCount`
@@ -19,11 +19,11 @@ Because the file is preallocated, a crash that interrupts a write leaves the unf
 
 ## Segment
 
-`STRSEG1\n`, `u64 count`, then each entry's `u32 keyLength`, `u32 valueLength`, key and value. A final `u32 CRC-32` covers all bytes after the magic. Entries are strictly unique and ordered by unsigned key bytes.
+`GEOSEG1\n`, `u64 count`, then each entry's `u32 keyLength`, `u32 valueLength`, key and value. A final `u32 CRC-32` covers all bytes after the magic. Entries are strictly unique and ordered by unsigned key bytes.
 
 ## Manifest
 
-`STRMAN1\n`, `u64 sequence`, `u64 generation`, `u64 segmentChecksum`, and `u32 CRC-32` of the three numeric fields. The manifest selects `segment-G.sst` and `wal-G.log`, where `G` is its generation. Segment and WAL contents are written and forced under temporary names before the manifest replacement and directory synchronization. One manifest replacement therefore selects one consistent generation; a segment or WAL left by an uncommitted generation is ignored.
+`GEOMAN1\n`, `u64 sequence`, `u64 generation`, `u64 segmentChecksum`, and `u32 CRC-32` of the three numeric fields. The manifest selects `segment-G.sst` and `wal-G.log`, where `G` is its generation. Segment and WAL contents are written and forced under temporary names before the manifest replacement and directory synchronization. One manifest replacement therefore selects one consistent generation; a segment or WAL left by an uncommitted generation is ignored.
 
 The committed segment's CRC-32 identity is checked against the manifest during recovery. Old generation files are retained for diagnostics in this early milestone, so repeated compaction consumes additional disk space; an explicit reclamation policy is future work. The engine must not run out of disk headroom silently.
 
