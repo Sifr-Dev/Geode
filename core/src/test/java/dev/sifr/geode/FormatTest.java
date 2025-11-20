@@ -1,4 +1,4 @@
-package dev.sifr.strata;
+package dev.sifr.geode;
 
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
@@ -25,7 +25,7 @@ class FormatTest {
         byte[] bytes = Files.readAllBytes(segment);
         assertArrayEquals(new byte[]{1,0,0,0,0,0,0,0}, Arrays.copyOfRange(bytes, 8, 16));
         assertArrayEquals(new byte[]{1,0,0,0,1,0,0,0}, Arrays.copyOfRange(bytes, 16, 24));
-        var decoded = Format.readSegment(segment, StrataOptions.builder(temp).build());
+        var decoded = Format.readSegment(segment, GeodeOptions.builder(temp).build());
         assertEquals(values.navigableKeySet(), decoded.navigableKeySet());
         for (var key : values.navigableKeySet()) assertArrayEquals(values.get(key), decoded.get(key));
     }
@@ -36,7 +36,7 @@ class FormatTest {
         Format.writeSegment(segment, values);
         byte[] bytes = Files.readAllBytes(segment); bytes[12] ^= 1;
         Files.write(segment, bytes);
-        StrataOptions options = StrataOptions.builder(temp).build();
+        GeodeOptions options = GeodeOptions.builder(temp).build();
         assertThrows(java.io.IOException.class, () -> Format.readSegment(segment, options));
     }
 }

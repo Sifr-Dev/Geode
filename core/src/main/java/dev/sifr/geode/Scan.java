@@ -1,4 +1,4 @@
-package dev.sifr.strata;
+package dev.sifr.geode;
 
 /** Iteration stops cleanly at the requested bound; close releases segment readers. */
 public interface Scan extends AutoCloseable, Iterable<Entry> {
