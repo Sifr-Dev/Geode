@@ -1,5 +1,7 @@
 # ADR 0001: immutable full-state snapshots and one writer
 
+English | [العربية](../ar/decisions/0001-storage-model.md)
+
 Status: accepted for 0.1 development.
 
 ## Context
