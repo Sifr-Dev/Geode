@@ -1,7 +1,7 @@
 {
   "name": "Geode",
   "displayName": "Geode",
-  "repo": "Strata",
+  "repo": "Geode",
   "description": "Embedded, crash-recoverable ordered byte-key/value store for Java",
   "summary": "Single-writer, concurrent-reader storage with an atomic CRC-checked WAL, stable snapshots, bounded scans and explicit compaction.",
   "stack": [
