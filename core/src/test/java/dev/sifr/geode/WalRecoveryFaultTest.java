@@ -1,4 +1,4 @@
-package dev.sifr.strata;
+package dev.sifr.geode;
 
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
@@ -37,7 +37,7 @@ class WalRecoveryFaultTest {
     /** Builds a store holding one acknowledged, durable batch, and returns a pristine copy of it. */
     private Path seeded(String name) throws Exception {
         Path source = temp.resolve("seed-" + name);
-        try (Strata db = Strata.open(source)) {
+        try (Geode db = Geode.open(source)) {
             db.write(List.of(Mutation.put(b("durable-1"), b("one")), Mutation.put(b("durable-2"), b("two"))));
         }
         Path copy = temp.resolve("copy-" + name);
@@ -80,7 +80,7 @@ class WalRecoveryFaultTest {
             System.arraycopy(torn, 0, wal, durableEnd, cut);
             Files.write(candidate.resolve("wal-1.log"), wal, StandardOpenOption.TRUNCATE_EXISTING);
 
-            try (Strata db = Strata.open(candidate)) {
+            try (Geode db = Geode.open(candidate)) {
                 assertEquals("one", s(db.get(b("durable-1")).orElseThrow()), "prior batch lost at cut " + cut);
                 assertEquals("two", s(db.get(b("durable-2")).orElseThrow()), "prior batch lost at cut " + cut);
                 if (cut == torn.length) {
@@ -93,7 +93,7 @@ class WalRecoveryFaultTest {
                 }
                 db.put(b("after-recovery"), b("yes"));
             }
-            try (Strata db = Strata.open(candidate)) {
+            try (Geode db = Geode.open(candidate)) {
                 assertEquals("yes", s(db.get(b("after-recovery")).orElseThrow()), "post-recovery write lost at cut " + cut);
                 assertEquals("one", s(db.get(b("durable-1")).orElseThrow()), "checkpoint lost prior batch at cut " + cut);
             }
@@ -110,7 +110,7 @@ class WalRecoveryFaultTest {
         ByteBuffer.wrap(wal, end, 4).order(ByteOrder.LITTLE_ENDIAN).putInt(0x7FFF_FF00);
         Files.write(seed.resolve("wal-1.log"), wal, StandardOpenOption.TRUNCATE_EXISTING);
 
-        try (Strata db = Strata.open(seed)) {
+        try (Geode db = Geode.open(seed)) {
             assertEquals("one", s(db.get(b("durable-1")).orElseThrow()));
             db.put(b("after"), b("yes"));
         }
@@ -130,7 +130,7 @@ class WalRecoveryFaultTest {
         damaged[end - 1] ^= 0x01; // flip a bit inside the durable frame's checksum
         Files.write(seed.resolve("wal-1.log"), damaged, StandardOpenOption.TRUNCATE_EXISTING);
 
-        assertThrows(java.io.IOException.class, () -> Strata.open(seed));
+        assertThrows(java.io.IOException.class, () -> Geode.open(seed));
     }
 
     /** A corrupted payload byte inside written data is equally fatal. */
@@ -142,7 +142,7 @@ class WalRecoveryFaultTest {
         damaged[bodyStart + 6] ^= 0x01;
         Files.write(seed.resolve("wal-1.log"), damaged, StandardOpenOption.TRUNCATE_EXISTING);
 
-        assertThrows(java.io.IOException.class, () -> Strata.open(seed));
+        assertThrows(java.io.IOException.class, () -> Geode.open(seed));
     }
 
     /**
@@ -174,7 +174,7 @@ class WalRecoveryFaultTest {
             Files.write(zeroTail.resolve("wal-1.log"), zeroWal, StandardOpenOption.TRUNCATE_EXISTING);
 
             for (Path candidate : List.of(truncated, zeroTail)) {
-                try (Strata db = Strata.open(candidate)) {
+                try (Geode db = Geode.open(candidate)) {
                     boolean first = db.get(b("pair-1")).isPresent();
                     boolean second = db.get(b("pair-2")).isPresent();
                     assertEquals(first, second, "split batch visibility at cut " + cut + " in " + candidate);

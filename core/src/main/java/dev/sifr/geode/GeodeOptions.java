@@ -1,15 +1,15 @@
-package dev.sifr.strata;
+package dev.sifr.geode;
 
 import java.nio.file.Path;
 import java.util.Objects;
 
 /** Immutable engine limits; no system properties affect on-disk semantics. */
-public record StrataOptions(Path directory, Durability durability, long maxLiveBytes,
+public record GeodeOptions(Path directory, Durability durability, long maxLiveBytes,
                             long maxSegmentBytes, int maxKeyBytes, int maxValueBytes,
                             boolean verifyOnOpen) {
     public enum Durability { SYNC, FLUSH_ONLY }
 
-    public StrataOptions {
+    public GeodeOptions {
         Objects.requireNonNull(directory, "directory");
         Objects.requireNonNull(durability, "durability");
         if (maxLiveBytes < maxKeyBytes + (long) maxValueBytes || maxSegmentBytes < 1024 || maxKeyBytes < 1 || maxValueBytes < 1) {
@@ -35,6 +35,6 @@ public record StrataOptions(Path directory, Durability durability, long maxLiveB
         public Builder maxKeyBytes(int value) { maxKeyBytes = value; return this; }
         public Builder maxValueBytes(int value) { maxValueBytes = value; return this; }
         public Builder verifyOnOpen(boolean value) { verifyOnOpen = value; return this; }
-        public StrataOptions build() { return new StrataOptions(directory, durability, maxLiveBytes, maxSegmentBytes, maxKeyBytes, maxValueBytes, verifyOnOpen); }
+        public GeodeOptions build() { return new GeodeOptions(directory, durability, maxLiveBytes, maxSegmentBytes, maxKeyBytes, maxValueBytes, verifyOnOpen); }
     }
 }

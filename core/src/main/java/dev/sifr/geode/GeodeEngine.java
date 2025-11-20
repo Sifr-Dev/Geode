@@ -1,4 +1,4 @@
-package dev.sifr.strata;
+package dev.sifr.geode;
 
 import java.io.IOException;
 import java.nio.ByteBuffer;
@@ -19,8 +19,8 @@ import java.util.concurrent.locks.ReentrantLock;
  * mutation, making per-write cost proportional to dataset size; see
  * docs/ENGINEERING.md.
  */
-final class StrataEngine implements Strata {
-    private final StrataOptions options;
+final class GeodeEngine implements Geode {
+    private final GeodeOptions options;
     private final Path directory;
     private Path logPath;
     private Path segmentPath;
@@ -46,15 +46,15 @@ final class StrataEngine implements Strata {
     /** Preallocation window: amortizes XFS delayed-allocation work across appends. */
     private static final long WAL_PREALLOCATE_BYTES = 1024 * 1024;
 
-    private StrataEngine(StrataOptions options) {
+    private GeodeEngine(GeodeOptions options) {
         this.options = options;
         directory = options.directory().toAbsolutePath().normalize();
 
         manifestPath = directory.resolve("MANIFEST");
     }
 
-    static StrataEngine open(StrataOptions options) throws IOException {
-        StrataEngine engine = new StrataEngine(options);
+    static GeodeEngine open(GeodeOptions options) throws IOException {
+        GeodeEngine engine = new GeodeEngine(options);
         try {
             engine.recover();
             return engine;
@@ -168,7 +168,7 @@ final class StrataEngine implements Strata {
             try {
                 byte[] frame = Format.frame(batch);
                 appendLocked(frame);
-                if (options.durability() == StrataOptions.Durability.SYNC) log.force(false);
+                if (options.durability() == GeodeOptions.Durability.SYNC) log.force(false);
             } catch (IOException error) {
                 // The map already advanced; mark the failed state so no reader
                 // can silently observe memory that is not durable.
