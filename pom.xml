@@ -5,7 +5,7 @@
   <artifactId>strata-parent</artifactId>
   <version>0.1.0</version>
   <packaging>pom</packaging>
-  <name>Strata</name>
+  <name>Geode</name>
   <modules><module>core</module><module>benchmarks</module></modules>
   <properties>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
