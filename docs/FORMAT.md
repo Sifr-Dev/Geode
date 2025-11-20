@@ -1,5 +1,7 @@
 # Storage format version 1
 
+English | [العربية](ar/FORMAT.md)
+
 All integers are unsigned-length fields encoded little-endian unless stated otherwise. Signed Java accessors interpret only lengths bounded before allocation.
 
 ## WAL

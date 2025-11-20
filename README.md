@@ -7,6 +7,10 @@
 [![CI](https://github.com/Sifr-Dev/Geode/actions/workflows/ci.yml/badge.svg)](https://github.com/Sifr-Dev/Geode/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/LICENSE-MIT-2ea043?style=for-the-badge&labelColor=1b1f27)](LICENSE)
 
+<img src="assets/negative-mark.svg" alt="Negative" width="56" height="56">
+
+**English** · [العربية](README.ar.md)
+
 ## What it is
 
 Geode is an embedded storage engine for ordered byte keys. It combines an atomic
@@ -135,6 +139,13 @@ cache state. In-memory lookup must not be conflated with durable writes.
 - Segment reclamation and compaction scheduling.
 - Authenticated storage / tamper evidence.
 - Comparative benchmarks against SQLite and RocksDB with a documented method.
+
+## Documentation languages
+
+- English: this file
+- Arabic: [README.ar.md](README.ar.md), [docs/ar/FORMAT.md](docs/ar/FORMAT.md),
+  [docs/ar/ENGINEERING.md](docs/ar/ENGINEERING.md),
+  [docs/ar/decisions/0001-storage-model.md](docs/ar/decisions/0001-storage-model.md)
 
 ## License
 
