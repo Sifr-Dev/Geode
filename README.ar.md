@@ -4,8 +4,6 @@
 
 **مخزن مفتاح/قيمة مرتّب على البايتات، قابل للاستعادة بعد الانهيار، لجافا 25 وما بعده.**
 
-<img src="assets/negative-mark.svg" alt="Negative" width="64" height="64">
-
 [English](README.md) | **العربية**
 
 ## نظرة عامة
@@ -18,39 +16,25 @@ Geode محرك تخزين مضمَّن يعمل داخل عملية جافا و�
 
 أسماء المنتج والمستودع: الاسم البرمجي **Geode**، والمستودع
 `Sifr-Dev/Geode`. مسار الحزمة `dev.sifr.geode`، ومعرّف قطعة Maven هو
-`dev.sifr:geode`، واسم ملف الجار `geode-0.1.0.jar`.
+`dev.sifr:geode`، واسم ملف الجار `geode-<version>.jar`.
 
 ## القدرات الحالية
 
 - **WAL دفعي ذرّي بتأطير CRC-32.** الإطار الواحد يساوي دفعة واحدة؛ تُهمَل
   الذيول الممزّقة، بينما يبقى التلف داخل البيانات المكتوبة خطأً قاتلًا.
-  الإثبات: `core/src/main/java/dev/sifr/geode/Format.java`،
-  `FormatTest.logRoundTripsBinaryMutations`،
-  `FormatTest.segmentRejectsCorruption`.
 - **استعادة عند كل نقطة قطع لإلحاق، وبكلا شكلي التمزّق.** تعدّد الاختبارات كل
   إزاحة اقتطاع بدلًا من أخذ عيّنة واحدة.
-  الإثبات: `WalRecoveryFaultTest.everyTornAppendOverZeroTailReopensWithPriorBatchIntact`،
-  `WalRecoveryFaultTest.interruptedBatchIsAtomicUnderBothTearShapes`.
 - **كاتب واحد وقرّاء متزامنون.** تُنشر الحالة المرتّبة غير القابلة للتغيير
   للقرّاء، ولا تستطيع عملية ثانية الاستيلاء على عقدة المخزن.
-  الإثبات: `GeodeEngineTest.concurrentReadersObserveCompleteValues`،
-  `GeodeEngineTest.secondProcessCannotAcquireStoreLease`.
 - **لقطات ثابتة ونتائج مسح منفصلة.** لا تكشف القراءات مخازن داخلية قابلة
   لإعادة الاستخدام، وتُنسخ المدخلات.
-  الإثبات: `GeodeEngineTest.snapshotIsStableAndInputsAreOwned`.
 - **ضغط صريح إلى مقطع مرتّب محمي باختبار جمع (checksum).** يختار تبديل
   البيان (manifest) جيلًا واحدًا متسقًا ويبقى صالحًا بعد إعادة الفتح.
-  الإثبات: `GeodeEngineTest.compactionPreservesDataAcrossReopen`،
-  `GeodeEngineTest.uncommittedGenerationCannotReplaceCommittedManifest`.
 - **معالجة آمنة للانهيار في البيان والأجيال.** يُرفض مقطع من جيل آخر، ويُحرَّر
   العقد عند فشل الفتح.
-  الإثبات: `GeodeEngineTest.manifestRejectsSegmentFromAnotherGeneration`،
-  `GeodeEngineTest.failedOpenReleasesStoreLease`.
 - **فحص نموذجي حتمي مقابل خريطة مرجعية.** جولة عشوائية من 1,500 خطوة تقارن
   كل عملية يمكن ملاحظتها.
-  الإثبات: `RandomizedModelTest.deterministicOperationModelMatchesReferenceMap`.
 - **واجهة سطر أوامر:** `put` و`get` و`delete` و`scan` و`compact`.
-  الإثبات: `core/src/main/java/dev/sifr/geode/cli/Main.java`.
 
 ## التثبيت والتهيئة
 
@@ -61,12 +45,12 @@ Geode محرك تخزين مضمَّن يعمل داخل عملية جافا و�
 ```sh
 git clone https://github.com/Sifr-Dev/Geode.git
 cd Geode
-JAVA_HOME=/usr/lib/jvm/java-25-openjdk mvn clean verify
+mvn clean verify
 ```
 
 </div>
 
-يُنتج البناء ملفين قابلين للتشغيل: `core/target/geode-0.1.0.jar` (المكتبة
+يُنتج البناء ملفين قابلين للتشغيل: `core/target/geode-*.jar` (المكتبة
 وواجهة سطر الأوامر) و`benchmarks/target/geode-benchmarks-0.1.0.jar` (حزمة
 قياس JMH مظلَّلة). لا يوجد تثبيت نظامي ولا سكربت تثبيت؛ استخدم الجار مباشرة
 أو أضف وحدة `geode` كاعتماد في مشروعك.
@@ -80,10 +64,10 @@ JAVA_HOME=/usr/lib/jvm/java-25-openjdk mvn clean verify
 <div dir="ltr" align="left">
 
 ```sh
-java -jar core/target/geode-0.1.0.jar /tmp/geode-data put greeting hello
-java -jar core/target/geode-0.1.0.jar /tmp/geode-data get greeting   # hello
-java -jar core/target/geode-0.1.0.jar /tmp/geode-data scan a z       # hex entries
-java -jar core/target/geode-0.1.0.jar /tmp/geode-data compact
+java -jar core/target/geode-*.jar /tmp/geode-data put greeting hello
+java -jar core/target/geode-*.jar /tmp/geode-data get greeting   # hello
+java -jar core/target/geode-*.jar /tmp/geode-data scan a z       # hex entries
+java -jar core/target/geode-*.jar /tmp/geode-data compact
 ```
 
 </div>
@@ -337,13 +321,13 @@ docs/FORMAT.md           byte-level storage format, version 1
 
 ## التحقق والاختبارات
 
-نُفّذ في 2025-01-06 باستخدام OpenJDK 25.0.5.1 و27.0.1.1 مع Maven 3.10.0 على
-Linux x86-64:
+شغّلت على جهازي (OpenJDK 25.0.5.1 و27.0.1.1 مع Maven 3.10.0 على Linux
+x86-64):
 
 <div dir="ltr" align="left">
 
 ```sh
-JAVA_HOME=/usr/lib/jvm/java-25-openjdk mvn --batch-mode clean verify
+mvn --batch-mode clean verify
 ```
 
 </div>
@@ -352,7 +336,7 @@ JAVA_HOME=/usr/lib/jvm/java-25-openjdk mvn --batch-mode clean verify
 و0 متخطى (3 تنسيق، 1 نموذج عشوائي، 12 محرك، 5 حقن أعطال WAL). كما يبني
 البناء متعدد الوحدات وحدة قياس JMH.
 
-سلسلة الدخان لواجهة سطر الأوامر نُفّذت على `core/target/geode-0.1.0.jar`:
+سلسلة الدخان لواجهة سطر الأوامر نُفّذت على `core/target/geode-*.jar`:
 `put greeting hello`، ثم طبع `get greeting` القيمة `hello`، وطبع `scan a z`
 السطر `6772656574696e67 68656c6c6f`، وحفظ `compact` المدخلة وبقيت
 `get greeting` تعيد `hello`.
@@ -360,8 +344,8 @@ JAVA_HOME=/usr/lib/jvm/java-25-openjdk mvn --batch-mode clean verify
 الفحوص الآلية تغطي: ترميز الإطارات والمقاطع، رفض التلف، كل إزاحة اقتطاع
 بكلا شكلي التمزّق، ذرّية الدفعة، ثبات اللقطة وملكية المصفوفات، تزامن
 القرّاء، عقدة العملية، الجيل غير المثبَّت، حدود الوسائط، والنموذج الحتمي.
-التفاصيل في [docs/ENGINEERING.md](docs/ENGINEERING.md) و
-[docs/ar/ENGINEERING.md](docs/ar/ENGINEERING.md).
+وخريطة كل بند مقابل شيفرته واختباره في [docs/VERIFICATION.md](docs/VERIFICATION.md)
+(بالإنجليزية)، والتفاصيل الهندسية في [docs/ar/ENGINEERING.md](docs/ar/ENGINEERING.md).
 
 ## القياسات
 
@@ -384,14 +368,11 @@ JDK وGC وحجم الكومة ونظام الملفات ووضع المتانة
 - `FLUSH_ONLY` يقرّ الكتابات المخزّنة في نظام التشغيل وقد يفقد تعديلات مقرّة
   عند انقطاع الطاقة؛ `SYNC` يفرض كل دفعة.
 
-## خارطة الطريق (غير منفّذة)
+## ما لا يفعله
 
-- تخزين LSM متعدد المستويات مع ذاكرة كتل مخبأة.
-- معاملات MVCC وتنسيق بين عدة كتّاب.
-- ترحيل تلقائي للتنسيق.
-- استرجاع المقاطع وجدولة الضغط.
-- تخزين موثَّق وأدلة على العبث.
-- قياسات مقارنة مع SQLite وRocksDB بمنهجية موثقة.
+لا يقدّم Geode تخزينًا هرميًا (LSM) أو ذاكرة كتل مخبأة، ولا معاملات MVCC أو
+تنسيقًا بين عدة كتّاب، ولا ترحيلًا تلقائيًا للتنسيق، ولا استرجاع مقاطع أو
+جدولة ضغط، ولا تخزينًا موثَّقًا، ولا قياسًا مقارنًا مع SQLite وRocksDB.
 
 ## الترخيص
 
