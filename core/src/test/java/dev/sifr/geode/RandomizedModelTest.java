@@ -1,4 +1,4 @@
-package dev.sifr.strata;
+package dev.sifr.geode;
 
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
@@ -11,7 +11,7 @@ class RandomizedModelTest {
     @Test void deterministicOperationModelMatchesReferenceMap() throws Exception {
         Random random = new Random(0x5eed);
         TreeMap<ByteKey, byte[]> model = new TreeMap<>();
-        try (Strata db = Strata.open(temp)) {
+        try (Geode db = Geode.open(temp)) {
             for (int step = 0; step < 1500; step++) {
                 byte[] key = new byte[] {(byte) random.nextInt(64)};
                 switch (random.nextInt(10)) {
@@ -48,7 +48,7 @@ class RandomizedModelTest {
                 }
             }
         }
-        try (Strata db = Strata.open(temp)) {
+        try (Geode db = Geode.open(temp)) {
             for (var entry : model.entrySet()) assertArrayEquals(entry.getValue(), db.get(entry.getKey().bytes).orElseThrow());
         }
     }
