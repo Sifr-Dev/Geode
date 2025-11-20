@@ -50,11 +50,11 @@ while write throughput improves by two orders of magnitude.
 The WAL is extended to a 1 MiB window with a zero tail. A zero first length
 field terminates recovery, so the filler is a documented part of format
 version 1 (see `docs/FORMAT.md`). The intended benefit was avoiding allocation
-inside the fsync path; measurements show `fdatasync` on this host costs
+inside the fsync path; measurements show `fdatasync` on my machine costs
 0.8–1.2 ms with or without preallocation, so the change is retained for its
 jitter reduction and explicit end-of-log marker, not for a claimed speedup.
 
-### Comparator honesty
+### Comparator behaviour
 
 `INSERT OR REPLACE` with a byte-identical row does not write in SQLite; the
 first comparator run therefore measured a "rewrite" workload at ~10 µs/op
