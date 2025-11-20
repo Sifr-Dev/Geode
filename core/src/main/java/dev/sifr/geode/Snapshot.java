@@ -1,4 +1,4 @@
-package dev.sifr.strata;
+package dev.sifr.geode;
 
 import java.io.IOException;
 import java.util.Optional;

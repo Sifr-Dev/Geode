@@ -1,4 +1,4 @@
-package dev.sifr.strata;
+package dev.sifr.geode;
 
 import java.io.IOException;
 import java.io.PrintStream;
@@ -27,7 +27,7 @@ import java.util.Random;
  * {@code synchronous=FULL} for SYNC.
  *
  * <p>Usage: {@code Runner <engine> <workload> <dir> <entries> <durability> [samples]}
- * where engine is {@code strata} or {@code sqlite}, durability is
+ * where engine is {@code geode} or {@code sqlite}, durability is
  * {@code FLUSH_ONLY} or {@code SYNC}.
  */
 public final class WorkloadRunner {
@@ -48,11 +48,11 @@ public final class WorkloadRunner {
         void close() throws Exception;
     }
 
-    static final class StrataEngineAdapter implements Engine {
-        private final Strata db;
+    static final class GeodeEngineAdapter implements Engine {
+        private final Geode db;
 
-        StrataEngineAdapter(Path dir, StrataOptions.Durability durability) throws IOException {
-            db = Strata.open(StrataOptions.builder(dir).durability(durability).build());
+        GeodeEngineAdapter(Path dir, GeodeOptions.Durability durability) throws IOException {
+            db = Geode.open(GeodeOptions.builder(dir).durability(durability).build());
         }
 
         public void put(byte[] key, byte[] value) throws IOException { db.put(key, value); }
@@ -235,7 +235,7 @@ public final class WorkloadRunner {
 
     public static void main(String[] argv) throws Exception {
         if (argv.length < 5) {
-            System.err.println("usage: Runner <strata|sqlite> <workload> <dir> <entries> <FLUSH_ONLY|SYNC> [samples]");
+            System.err.println("usage: Runner <geode|sqlite> <workload> <dir> <entries> <FLUSH_ONLY|SYNC> [samples]");
             System.exit(2);
         }
         String engineName = argv[0];
@@ -255,7 +255,7 @@ public final class WorkloadRunner {
         long[] operations = new long[Math.max(samples, 1)];
         try (Engine engine = engineName.equals("sqlite")
                 ? new SqliteEngineAdapter(dir, sync)
-                : new StrataEngineAdapter(dir, sync ? StrataOptions.Durability.SYNC : StrataOptions.Durability.FLUSH_ONLY)) {
+                : new GeodeEngineAdapter(dir, sync ? GeodeOptions.Durability.SYNC : GeodeOptions.Durability.FLUSH_ONLY)) {
 
             // Populate once so read workloads have data; fill itself is measured
             // separately so its cost never contaminates another workload.

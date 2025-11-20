@@ -1,4 +1,4 @@
-package dev.sifr.strata;
+package dev.sifr.geode;
 
 import java.io.BufferedReader;
 import java.io.InputStreamReader;
@@ -13,7 +13,7 @@ import java.util.Locale;
  *
  * <ul>
  *   <li>{@code RecoveryRunner reopen <dir> <entries>}: measures the time from a
- *       cold {@code Strata.open} to the first successful read of every key, and
+ *       cold {@code Geode.open} to the first successful read of every key, and
  *       verifies the full contents.</li>
  *   <li>{@code RecoveryRunner crash <dir> <acked>}: starts a child JVM that
  *       appends {@code acked} SYNC writes and reports each one, SIGKILLs it, then
@@ -41,8 +41,8 @@ public final class RecoveryRunner {
 
     /** Child: append acknowledged SYNC writes starting at {@code start} for release-mode data. */
     static void child(Path dir, int start, int count) throws Exception {
-        try (Strata db = Strata.open(StrataOptions.builder(dir)
-                .durability(StrataOptions.Durability.SYNC).build())) {
+        try (Geode db = Geode.open(GeodeOptions.builder(dir)
+                .durability(GeodeOptions.Durability.SYNC).build())) {
             for (int i = 0; i < count; i++) {
                 db.put(key(start + i), ("crash-" + (start + i)).getBytes(StandardCharsets.US_ASCII));
                 System.out.println("ACK " + (start + i));
@@ -53,8 +53,8 @@ public final class RecoveryRunner {
 
     static void reopen(Path dir, int entries) throws Exception {
         long start = System.nanoTime();
-        try (Strata db = Strata.open(StrataOptions.builder(dir)
-                .durability(StrataOptions.Durability.SYNC).build())) {
+        try (Geode db = Geode.open(GeodeOptions.builder(dir)
+                .durability(GeodeOptions.Durability.SYNC).build())) {
             for (int i = 0; i < entries; i++) {
                 if (db.get(key(i)).isEmpty()) throw new AssertionError("missing key " + i);
             }
@@ -88,8 +88,8 @@ public final class RecoveryRunner {
         if (received != acked) throw new AssertionError("child acknowledged " + received + "/" + acked);
 
         long start = System.nanoTime();
-        try (Strata db = Strata.open(StrataOptions.builder(dir)
-                .durability(StrataOptions.Durability.SYNC).build())) {
+        try (Geode db = Geode.open(GeodeOptions.builder(dir)
+                .durability(GeodeOptions.Durability.SYNC).build())) {
             for (int i = 0; i < baseEntries; i++) {
                 if (db.get(key(i)).isEmpty()) throw new AssertionError("lost pre-existing key " + i);
             }
