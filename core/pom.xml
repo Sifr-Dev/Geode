@@ -3,6 +3,13 @@
   <modelVersion>4.0.0</modelVersion>
   <parent><groupId>dev.sifr</groupId><artifactId>geode-parent</artifactId><version>0.1.0</version></parent>
   <artifactId>geode</artifactId>
+  <description>Embedded ordered persistent key-value storage for Java 25+.</description>
+  <url>https://github.com/Sifr-Dev/Geode</url>
+  <scm>
+    <connection>scm:git:https://github.com/Sifr-Dev/Geode.git</connection>
+    <developerConnection>scm:git:ssh://git@github.com/Sifr-Dev/Geode.git</developerConnection>
+    <url>https://github.com/Sifr-Dev/Geode</url>
+  </scm>
   <dependencies><dependency><groupId>org.junit.jupiter</groupId><artifactId>junit-jupiter</artifactId><scope>test</scope></dependency></dependencies>
   <build><plugins>
     <plugin><groupId>org.apache.maven.plugins</groupId><artifactId>maven-jar-plugin</artifactId><version>3.4.2</version><configuration><archive><manifest><mainClass>dev.sifr.geode.cli.Main</mainClass></manifest><manifestEntries><Implementation-Title>Geode</Implementation-Title><Implementation-Version>${project.version}</Implementation-Version></manifestEntries></archive></configuration></plugin>
