@@ -6,6 +6,27 @@
   <version>0.1.0</version>
   <packaging>pom</packaging>
   <name>Geode</name>
+  <description>Embedded ordered persistent key-value storage for Java 25+.</description>
+  <url>https://github.com/Sifr-Dev/Geode</url>
+  <licenses>
+    <license>
+      <name>MIT</name>
+      <url>https://opensource.org/license/mit</url>
+      <distribution>repo</distribution>
+    </license>
+  </licenses>
+  <developers>
+    <developer>
+      <name>Mohamed Salahy</name>
+      <url>https://github.com/mohamedsalahi</url>
+    </developer>
+  </developers>
+  <scm>
+    <connection>scm:git:https://github.com/Sifr-Dev/Geode.git</connection>
+    <developerConnection>scm:git:ssh://git@github.com/Sifr-Dev/Geode.git</developerConnection>
+    <url>https://github.com/Sifr-Dev/Geode</url>
+    <tag>HEAD</tag>
+  </scm>
   <modules><module>core</module><module>benchmarks</module></modules>
   <properties>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
