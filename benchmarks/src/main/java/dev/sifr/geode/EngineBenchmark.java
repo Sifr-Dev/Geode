@@ -55,5 +55,4 @@ public class EngineBenchmark {
             int count = 0; while (scan.next()) { sink.consume(scan.entry()); count++; } return count;
         }
     }
-    @Benchmark public Geode compact() throws IOException { db.compact(); return db; }
 }
