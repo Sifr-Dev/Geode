@@ -17,7 +17,7 @@ import java.util.concurrent.locks.ReentrantLock;
  * Repeated scans with no intervening write therefore cost O(1) to open, while
  * write-heavy phases pay no copy. The original design copied the map on every
  * mutation, making per-write cost proportional to dataset size; see
- * docs/ENGINEERING.md.
+ * docs/ARCHITECTURE.md.
  */
 final class GeodeEngine implements Geode {
     private final GeodeOptions options;
@@ -143,28 +143,36 @@ final class GeodeEngine implements Geode {
         try {
             checkWritable();
             List<Mutation> batch = new ArrayList<>();
-            long nextBytes = liveBytes;
+            Map<ByteKey, byte[]> previous = new HashMap<>();
+            Map<ByteKey, byte[]> next = new HashMap<>();
             for (Mutation input : mutations) {
                 Objects.requireNonNull(input, "mutation");
                 Mutation mutation = new Mutation(input.type(), input.key(), input.value());
                 Format.validate(mutation.key(), mutation.value(), options);
                 ByteKey key = new ByteKey(mutation.key());
-                byte[] old = values.get(key);
-                if (old != null) nextBytes -= key.bytes.length + old.length;
-                if (mutation.type() == Mutation.Type.PUT) nextBytes += mutation.key().length + mutation.value().length;
-                if (shared) {
-                    // A reader holds the published map. Copy exactly once, on the
-                    // first mutation of this write, then continue in place. Doing
-                    // this inside the loop keeps single-pass Iterables working.
-                    values = new TreeMap<>(values);
-                    shared = false;
-                }
-                applyTo(values, mutation);
+                if (!previous.containsKey(key)) previous.put(key, values.get(key));
+                next.put(key, mutation.type() == Mutation.Type.PUT ? mutation.value() : null);
                 batch.add(mutation);
-                sequence++;
             }
             if (batch.isEmpty()) return;
+            // Size the batch before touching the published state so a rejected
+            // batch leaves the store exactly as it was.
+            long nextBytes = liveBytes;
+            for (var key : next.keySet()) {
+                byte[] before = previous.get(key), after = next.get(key);
+                if (before != null) nextBytes -= key.bytes.length + before.length;
+                if (after != null) nextBytes += key.bytes.length + after.length;
+            }
             if (nextBytes > options.maxLiveBytes()) throw new IOException("live-byte limit reached; compacting cannot reclaim live values");
+            if (shared) {
+                // A reader holds the published map. Copy once, before applying.
+                values = new TreeMap<>(values);
+                shared = false;
+            }
+            for (Mutation mutation : batch) {
+                applyTo(values, mutation);
+                sequence++;
+            }
             try {
                 byte[] frame = Format.frame(batch);
                 appendLocked(frame);
