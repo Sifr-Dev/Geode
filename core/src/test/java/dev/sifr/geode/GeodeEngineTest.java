@@ -1,7 +1,9 @@
 package dev.sifr.geode;
 
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.io.TempDir;
+import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.*;
 import java.util.*;
@@ -9,7 +11,10 @@ import java.util.concurrent.*;
 import static org.junit.jupiter.api.Assertions.*;
 
 class GeodeEngineTest {
-    @TempDir Path temp;
+    Path temp;
+
+    @BeforeEach void createStore() throws IOException { temp = TestDirectory.create(); }
+    @AfterEach void deleteStore() { TestDirectory.delete(temp); }
     static byte[] b(String value) { return value.getBytes(StandardCharsets.UTF_8); }
     static String s(byte[] value) { return new String(value, StandardCharsets.UTF_8); }
 
@@ -198,6 +203,39 @@ class GeodeEngineTest {
             assertThrows(IllegalArgumentException.class, () -> db.put(new byte[0], b("v")));
             assertThrows(IllegalArgumentException.class, () -> db.scan(b("z"), b("a"), 1));
             assertThrows(NullPointerException.class, () -> db.put(b("key"), null));
+        }
+    }
+
+    @Test void rejectedBatchLeavesTheStoreUnchanged() throws Exception {
+        try (Geode db = Geode.open(temp)) {
+            db.put(b("kept"), b("before"));
+            assertThrows(IllegalArgumentException.class, () -> db.write(List.of(
+                    Mutation.put(b("added"), b("value")),
+                    Mutation.put(new byte[0], b("bad")))));
+            assertTrue(db.get(b("added")).isEmpty());
+            assertEquals("before", s(db.get(b("kept")).orElseThrow()));
+            db.put(b("after"), b("write"));
+        }
+        try (Geode db = Geode.open(temp)) {
+            assertTrue(db.get(b("added")).isEmpty());
+            assertEquals("write", s(db.get(b("after")).orElseThrow()));
+        }
+    }
+
+    @Test void liveByteLimitRejectsTheBatchAndKeepsTheStoreUsable() throws Exception {
+        GeodeOptions options = GeodeOptions.builder(temp)
+                .maxKeyBytes(4).maxValueBytes(4).maxLiveBytes(8).build();
+        try (Geode db = Geode.open(options)) {
+            db.put(b("a"), b("1111"));
+            assertThrows(java.io.IOException.class, () -> db.put(b("b"), b("2222")));
+            assertTrue(db.get(b("b")).isEmpty());
+            assertEquals("1111", s(db.get(b("a")).orElseThrow()));
+            db.delete(b("a"));
+            db.put(b("b"), b("2222"));
+        }
+        try (Geode db = Geode.open(options)) {
+            assertTrue(db.get(b("a")).isEmpty());
+            assertEquals("2222", s(db.get(b("b")).orElseThrow()));
         }
     }
 }
