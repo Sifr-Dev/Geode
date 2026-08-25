@@ -2,7 +2,7 @@
 
 # التحقق
 
-[English](VERIFICATION.md) | **العربية**
+[English](../VERIFICATION.md) | **العربية**
 
 ## التشغيل
 
