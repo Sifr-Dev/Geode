@@ -16,7 +16,7 @@ and the exact commands are recorded below so the run can be repeated.
 | JDK | OpenJDK 27.0.1.1 (build 27.0.1.1) |
 | Maven | 3.10.0 |
 | Data set | 20,000 entries, 8-byte keys, 128-byte values |
-| Build | `dev.sifr:geode:0.1.0`, jar SHA-256 `50ab8c1a565de3342ad2a330b6975602704f627940de4dfb8beaede7ee939597` |
+| Build | `dev.sifr:geode:0.1.0`, from `mvn -q -Pbenchmarks -DskipTests package` |
 
 The machine was also running unrelated work during the runs. JMH reports an
 error term; the end-to-end numbers are single samples. Treat the shape of the
