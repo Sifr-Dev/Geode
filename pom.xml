@@ -27,7 +27,10 @@
     <url>https://github.com/Sifr-Dev/Geode</url>
     <tag>HEAD</tag>
   </scm>
-  <modules><module>core</module><module>benchmarks</module></modules>
+  <!-- The library is the only module in the default reactor, so every artifact
+       produced by an ordinary build or a release is part of the published jar.
+       The measurement harness lives in its own profile. -->
+  <modules><module>core</module></modules>
   <properties>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     <maven.compiler.release>25</maven.compiler.release>
@@ -48,6 +51,16 @@
     <plugin><groupId>org.apache.maven.plugins</groupId><artifactId>maven-surefire-plugin</artifactId><version>3.5.4</version><configuration><systemPropertyVariables><java.io.tmpdir>${project.build.directory}/test-tmp</java.io.tmpdir></systemPropertyVariables></configuration></plugin>
   </plugins></pluginManagement></build>
   <profiles>
+    <!--
+      Measurement harness. Not part of the library and never deployed; activate
+      it explicitly to build the JMH and workload runners:
+
+        mvn -Pbenchmarks package
+    -->
+    <profile>
+      <id>benchmarks</id>
+      <modules><module>benchmarks</module></modules>
+    </profile>
     <!--
       Release profile for Maven Central. Activate it with -Prelease and run
       `mvn deploy` from a machine or workflow that holds
@@ -117,10 +130,6 @@
               <publishingServerId>central</publishingServerId>
               <autoPublish>true</autoPublish>
               <waitUntil>published</waitUntil>
-              <excludeArtifacts>
-                <!-- Benchmarks are a build tool, not a published library. -->
-                <artifact>dev.sifr:geode-benchmarks</artifact>
-              </excludeArtifacts>
             </configuration>
           </plugin>
         </plugins>

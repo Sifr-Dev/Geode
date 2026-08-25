@@ -23,7 +23,17 @@ jobs:
           distribution: temurin
           java-version: ${{ matrix.java }}
           cache: maven
-      - run: mvn --batch-mode --no-transfer-progress clean verify
+      - run: mvn --batch-mode --no-transfer-progress -Pbenchmarks clean verify
+      - name: The published jar holds the library and nothing else
+        run: |
+          set -euo pipefail
+          jar tf core/target/geode-0.1.0.jar \
+            | grep -vE '^(META-INF/.*|dev/|dev/sifr/|dev/sifr/geode/.*)$' > unexpected.txt || true
+          if [ -s unexpected.txt ]; then
+            echo "unexpected entries in the library jar:"
+            cat unexpected.txt
+            exit 1
+          fi
       - run: java -jar core/target/geode-0.1.0.jar "$RUNNER_TEMP/geode-smoke" put ci works
       - run: test "$(java -jar core/target/geode-0.1.0.jar "$RUNNER_TEMP/geode-smoke" get ci)" = works
       - run: java -jar benchmarks/target/geode-benchmarks-0.1.0.jar -l
