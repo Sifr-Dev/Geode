@@ -1,13 +1,18 @@
 package dev.sifr.geode;
 
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.io.TempDir;
+import java.io.IOException;
 import java.nio.file.Path;
 import java.util.*;
 import static org.junit.jupiter.api.Assertions.*;
 
 class RandomizedModelTest {
-    @TempDir Path temp;
+    Path temp;
+
+    @BeforeEach void createStore() throws IOException { temp = TestDirectory.create(); }
+    @AfterEach void deleteStore() { TestDirectory.delete(temp); }
     @Test void deterministicOperationModelMatchesReferenceMap() throws Exception {
         Random random = new Random(0x5eed);
         TreeMap<ByteKey, byte[]> model = new TreeMap<>();
