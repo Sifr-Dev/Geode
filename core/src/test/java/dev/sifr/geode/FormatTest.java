@@ -1,13 +1,18 @@
 package dev.sifr.geode;
 
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.io.TempDir;
+import java.io.IOException;
 import java.nio.file.*;
 import java.util.*;
 import static org.junit.jupiter.api.Assertions.*;
 
 class FormatTest {
-    @TempDir Path temp;
+    Path temp;
+
+    @BeforeEach void createStore() throws IOException { temp = TestDirectory.create(); }
+    @AfterEach void deleteStore() { TestDirectory.delete(temp); }
     @Test void logRoundTripsBinaryMutations() throws Exception {
         Path wal = temp.resolve("wal.log");
         Files.write(wal, Format.WAL_MAGIC);
