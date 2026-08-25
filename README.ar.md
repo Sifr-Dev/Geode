@@ -1,5 +1,7 @@
 <div dir="rtl" align="right">
 
+<p align="center"><img src="assets/brand/product.svg" alt="Geode" width="64" height="64"></p>
+
 # Geode
 
 **مخزن مفتاح/قيمة مرتّب على البايتات، مضمَّن، ينجو من الانهيار، لجافا 25 وما بعده.**
@@ -216,6 +218,8 @@ Geode فهي:
   على هذا الجهاز.
 - [docs/ar/LIMITS.md](docs/ar/LIMITS.md): حدود التشغيل.
 - [CHANGELOG.md](CHANGELOG.md): سجل الإصدارات.
+
+<p align="center"><picture><source media="(prefers-color-scheme: light)" srcset="assets/brand/lockup-horizontal-light.svg"><img src="assets/brand/lockup-horizontal-dark.svg" alt="Sifr" width="240"></picture><br><sub><a href="https://sifr.is-a.dev/p/geode/">Geode</a> · part of <a href="https://sifr.is-a.dev">Sifr</a></sub></p>
 
 ## الترخيص
 
