@@ -19,7 +19,7 @@ public final class Main {
             case "put" -> { require(args, 4, "put KEY VALUE"); try (Geode db = Geode.open(path)) { db.put(bytes(args[2]), bytes(args[3])); } }
             case "get" -> { require(args, 3, "get KEY"); try (Geode db = Geode.open(path)) { db.get(bytes(args[2])).ifPresentOrElse(value -> System.out.println(new String(value, StandardCharsets.UTF_8)), () -> System.exit(3)); } }
             case "delete" -> { require(args, 3, "delete KEY"); try (Geode db = Geode.open(path)) { db.delete(bytes(args[2])); } }
-            case "scan" -> { require(args, 4, "scan FROM_EXCLUSIVE_KEY TO_EXCLUSIVE_KEY"); try (Geode db = Geode.open(path); Scan scan = db.scan(bytes(args[2]), bytes(args[3]), 1000)) { while (scan.next()) { Entry e = scan.entry(); System.out.println(HexFormat.of().formatHex(e.key()) + " " + HexFormat.of().formatHex(e.value())); } } }
+            case "scan" -> { require(args, 4, "scan FROM TO"); try (Geode db = Geode.open(path); Scan scan = db.scan(bytes(args[2]), bytes(args[3]), 1000)) { while (scan.next()) { Entry e = scan.entry(); System.out.println(HexFormat.of().formatHex(e.key()) + " " + HexFormat.of().formatHex(e.value())); } } }
             case "compact" -> { try (Geode db = Geode.open(path)) { db.compact(); } }
             default -> usage();
         }
