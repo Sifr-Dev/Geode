@@ -132,7 +132,7 @@ hello
 <div dir="ltr" align="left">
 
 ```sh
-WORK=/home/sifr/Workspaces/negative-build/geode-bench
+WORK="${TMPDIR:-/tmp}/geode-bench"
 mvn -q -Pbenchmarks -DskipTests package
 java -cp benchmarks/target/geode-benchmarks-0.1.0.jar dev.sifr.geode.WorkloadRunner \
   geode fill $WORK/crash 5000 SYNC

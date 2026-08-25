@@ -28,7 +28,7 @@
 <div dir="ltr" align="left">
 
 ```sh
-WORK=/home/sifr/Workspaces/negative-build/geode-bench
+WORK="${TMPDIR:-/tmp}/geode-bench"
 mvn -q -Pbenchmarks -DskipTests package
 java -Djava.io.tmpdir=$WORK/tmp -jar benchmarks/target/geode-benchmarks-0.1.0.jar \
   -f 2 -wi 3 -i 5 -w 1s -r 1s -p entries=10000 -rf text
