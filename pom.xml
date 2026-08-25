@@ -56,8 +56,10 @@
                             Portal user token
         GNUPGHOME           the signing key, imported and unlocked
 
-      Signing reads the passphrase from MAVEN_GPG_PASSPHRASE, so the key never
-      appears in the build log or in a settings file.
+      The passphrase comes from MAVEN_GPG_PASSPHRASE, the plugin's default
+      environment variable, so no secret appears in the build or in the
+      settings file. CI signs with `-Dgpg.signer=bc`, which reads MAVEN_GPG_KEY
+      instead of a keyring.
     -->
     <profile>
       <id>release</id>
@@ -93,7 +95,6 @@
             <artifactId>maven-gpg-plugin</artifactId>
             <version>3.2.8</version>
             <configuration>
-              <passphrase>${env.MAVEN_GPG_PASSPHRASE}</passphrase>
               <gpgArguments>
                 <arg>--pinentry-mode</arg>
                 <arg>loopback</arg>
