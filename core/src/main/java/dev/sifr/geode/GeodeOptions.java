@@ -5,8 +5,7 @@ import java.util.Objects;
 
 /** Immutable engine limits; no system properties affect on-disk semantics. */
 public record GeodeOptions(Path directory, Durability durability, long maxLiveBytes,
-                            long maxSegmentBytes, int maxKeyBytes, int maxValueBytes,
-                            boolean verifyOnOpen) {
+                            long maxSegmentBytes, int maxKeyBytes, int maxValueBytes) {
     public enum Durability { SYNC, FLUSH_ONLY }
 
     public GeodeOptions {
@@ -26,7 +25,6 @@ public record GeodeOptions(Path directory, Durability durability, long maxLiveBy
         private long maxSegmentBytes = 64L * 1024 * 1024;
         private int maxKeyBytes = 4096;
         private int maxValueBytes = 4 * 1024 * 1024;
-        private boolean verifyOnOpen = true;
 
         private Builder(Path directory) { this.directory = directory; }
         public Builder durability(Durability value) { durability = value; return this; }
@@ -34,7 +32,6 @@ public record GeodeOptions(Path directory, Durability durability, long maxLiveBy
         public Builder maxSegmentBytes(long value) { maxSegmentBytes = value; return this; }
         public Builder maxKeyBytes(int value) { maxKeyBytes = value; return this; }
         public Builder maxValueBytes(int value) { maxValueBytes = value; return this; }
-        public Builder verifyOnOpen(boolean value) { verifyOnOpen = value; return this; }
-        public GeodeOptions build() { return new GeodeOptions(directory, durability, maxLiveBytes, maxSegmentBytes, maxKeyBytes, maxValueBytes, verifyOnOpen); }
+        public GeodeOptions build() { return new GeodeOptions(directory, durability, maxLiveBytes, maxSegmentBytes, maxKeyBytes, maxValueBytes); }
     }
 }
