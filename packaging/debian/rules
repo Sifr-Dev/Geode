@@ -1,0 +1,30 @@
+#!/usr/bin/make -f
+
+# Upstream is a Maven reactor. The library module is core/ and the version in
+# the changelog is the upstream version, so the produced jar is
+# core/target/geode-<upstream>.jar.
+
+VERSION := $(shell dpkg-parsechangelog -SVersion | sed 's/-[^-]*$$//')
+
+%:
+	dh $@
+
+override_dh_auto_configure:
+
+override_dh_auto_build:
+	mvn --batch-mode --no-transfer-progress package
+
+override_dh_auto_test:
+	# `mvn package` above already runs the suite; nothing further to do.
+	@:
+
+override_dh_auto_install:
+	install -d debian/geode/usr/share/java/geode
+	install -m 0644 core/target/geode-$(VERSION).jar \
+		debian/geode/usr/share/java/geode/geode-$(VERSION).jar
+	ln -s geode-$(VERSION).jar debian/geode/usr/share/java/geode/geode.jar
+	install -m 0644 LICENSE debian/geode/usr/share/java/geode/LICENSE
+	install -m 0644 README.md debian/geode/usr/share/java/geode/README.md
+
+override_dh_auto_clean:
+	mvn --batch-mode --no-transfer-progress clean

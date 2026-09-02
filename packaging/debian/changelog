@@ -1,0 +1,6 @@
+geode (0.1.0-1) unstable; urgency=medium
+
+  * Initial Debian packaging. Ships the library jar, the command line client
+    and the MIT licence under /usr/share/java/geode/.
+
+ -- Mohamed Salahy <mohamedsalahy@users.noreply.github.com>  Thu, 03 Dec 2026 01:00:00 +0000
