@@ -1,0 +1,31 @@
+Source: geode
+Section: java
+Priority: optional
+Maintainer: Mohamed Salahy <mohamedsalahy@users.noreply.github.com>
+Build-Depends: debhelper-compat (= 13),
+               default-jdk-headless (>= 25) | openjdk-25-jdk-headless,
+               maven
+Standards-Version: 4.7.0
+Rules-Requires-Root: no
+Homepage: https://github.com/Sifr-Dev/Geode
+Vcs-Git: https://github.com/Sifr-Dev/Geode.git
+Vcs-Browser: https://github.com/Sifr-Dev/Geode
+
+Package: geode
+Architecture: all
+Depends: ${misc:Depends},
+         java25-runtime-headless | default-jre-headless
+Description: embedded ordered, crash-recoverable byte-key/value store for Java
+ Geode is a storage engine that runs inside the JVM and owns one directory on
+ local disk. It stores byte keys in unsigned lexicographic order and returns
+ byte values, with no server, no network protocol and no separate process to
+ supervise.
+ .
+ Every mutation is recorded in an atomic, CRC-32 checked write-ahead log before
+ it is acknowledged, so an acknowledged batch survives a process kill or a
+ power loss the device honours. Recovery replays complete batches, discards an
+ interrupted append and rejects damage inside written data instead of silently
+ skipping it.
+ .
+ The package ships the library and its command line client. The jar is a plain
+ dependency with no runtime dependencies of its own.
