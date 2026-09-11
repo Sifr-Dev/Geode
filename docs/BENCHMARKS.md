@@ -16,7 +16,7 @@ and the exact commands are recorded below so the run can be repeated.
 | JDK | OpenJDK 27.0.1.1 (build 27.0.1.1) |
 | Maven | 3.10.0 |
 | Data set | 20,000 entries, 8-byte keys, 128-byte values |
-| Build | `dev.sifr:geode:0.1.0`, from `mvn -q -Pbenchmarks -DskipTests package` |
+| Build | `dev.sifr:geode:0.1.1`, from `mvn -q -Pbenchmarks -DskipTests package` |
 
 The machine was also running unrelated work during the runs. JMH reports an
 error term; the end-to-end numbers are single samples. Treat the shape of the
@@ -27,7 +27,7 @@ results as the finding, not the last digit.
 ```sh
 WORK="${TMPDIR:-/tmp}/geode-bench"
 mvn -q -Pbenchmarks -DskipTests package
-java -Djava.io.tmpdir=$WORK/tmp -jar benchmarks/target/geode-benchmarks-0.1.0.jar \
+java -Djava.io.tmpdir=$WORK/tmp -jar benchmarks/target/geode-benchmarks-0.1.1.jar \
   -f 2 -wi 3 -i 5 -w 1s -r 1s -p entries=10000 -rf text
 JAVA_TOOL_OPTIONS=-Djava.io.tmpdir=$WORK/tmp \
   bash bench/workload-matrix.sh $WORK/matrix 20000 20000 4000

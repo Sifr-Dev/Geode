@@ -74,8 +74,8 @@ Geode محرك تخزين يعمل داخل عملية جافا واحدة وي�
 git clone https://github.com/Sifr-Dev/Geode.git
 cd Geode
 mvn -q package
-java -jar core/target/geode-0.1.0.jar ./data put greeting hello
-java -jar core/target/geode-0.1.0.jar ./data get greeting
+java -jar core/target/geode-0.1.1.jar ./data put greeting hello
+java -jar core/target/geode-0.1.1.jar ./data get greeting
 ```
 
 </div>
@@ -86,7 +86,7 @@ java -jar core/target/geode-0.1.0.jar ./data get greeting
 ## الاستخدام كمكتبة
 
 الجار مكتفٍ بذاته: لا اعتماديات وقت تشغيل ولا محمّل خدمات. أضف
-`core/target/geode-0.1.0.jar` إلى مسار الفئات، أو ثبّت `dev.sifr:geode:0.1.0`
+`core/target/geode-0.1.1.jar` إلى مسار الفئات، أو ثبّت `dev.sifr:geode:0.1.1`
 في مستودع Maven المحلي باستخدام `mvn install`.
 
 <div dir="ltr" align="left">
@@ -110,8 +110,8 @@ public class Example {
 </div>
 
 هذا البرنامج يطبع `world`. ترجمه بـ
-`javac -cp core/target/geode-0.1.0.jar Example.java` وشغّله بـ
-`java -cp core/target/geode-0.1.0.jar:. Example`.
+`javac -cp core/target/geode-0.1.1.jar Example.java` وشغّله بـ
+`java -cp core/target/geode-0.1.1.jar:. Example`.
 
 الدفعات واللقطات والمسح:
 
@@ -165,11 +165,11 @@ usage: geode DIRECTORY put KEY VALUE | get KEY | delete KEY | scan FROM TO | com
 ```
 
 ```sh
-java -jar core/target/geode-0.1.0.jar ./data put greeting hello
-java -jar core/target/geode-0.1.0.jar ./data get greeting     # hello
-java -jar core/target/geode-0.1.0.jar ./data scan a z         # مدخلات سداسية
-java -jar core/target/geode-0.1.0.jar ./data delete greeting
-java -jar core/target/geode-0.1.0.jar ./data compact
+java -jar core/target/geode-0.1.1.jar ./data put greeting hello
+java -jar core/target/geode-0.1.1.jar ./data get greeting     # hello
+java -jar core/target/geode-0.1.1.jar ./data scan a z         # مدخلات سداسية
+java -jar core/target/geode-0.1.1.jar ./data delete greeting
+java -jar core/target/geode-0.1.1.jar ./data compact
 ```
 
 </div>
