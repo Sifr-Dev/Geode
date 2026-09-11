@@ -77,14 +77,14 @@ hundred megabytes of scratch data and why the scratch directory is placed under
 
 ## Command line smoke test
 
-Run against `core/target/geode-0.1.0.jar`:
+Run against `core/target/geode-0.1.1.jar`:
 
 ```sh
-java -jar core/target/geode-0.1.0.jar ./data put greeting hello
-java -jar core/target/geode-0.1.0.jar ./data get greeting
-java -jar core/target/geode-0.1.0.jar ./data scan a z
-java -jar core/target/geode-0.1.0.jar ./data compact
-java -jar core/target/geode-0.1.0.jar ./data get greeting
+java -jar core/target/geode-0.1.1.jar ./data put greeting hello
+java -jar core/target/geode-0.1.1.jar ./data get greeting
+java -jar core/target/geode-0.1.1.jar ./data scan a z
+java -jar core/target/geode-0.1.1.jar ./data compact
+java -jar core/target/geode-0.1.1.jar ./data get greeting
 ```
 
 Output:

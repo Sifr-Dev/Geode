@@ -9,7 +9,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."   # geode repo root
 
-ENGINE_JAR="$PWD/benchmarks/target/geode-benchmarks-0.1.0.jar"
+ENGINE_JAR="$PWD/benchmarks/target/geode-benchmarks-0.1.1.jar"
 OUT="${1:?raw output directory required}"
 ENTRIES="${2:-20000}"
 READ_SAMPLES="${3:-20000}"

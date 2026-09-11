@@ -84,8 +84,8 @@ Requirements: JDK 25 or newer and Maven 3.10 or newer.
 git clone https://github.com/Sifr-Dev/Geode.git
 cd Geode
 mvn -q package
-java -jar core/target/geode-0.1.0.jar ./data put greeting hello
-java -jar core/target/geode-0.1.0.jar ./data get greeting
+java -jar core/target/geode-0.1.1.jar ./data put greeting hello
+java -jar core/target/geode-0.1.1.jar ./data get greeting
 ```
 
 The last command prints `hello`. `mvn -q package` runs the full test suite.
@@ -93,8 +93,8 @@ The last command prints `hello`. `mvn -q package` runs the full test suite.
 ## Use it as a library
 
 The jar is self-contained: it has no runtime dependencies and no service
-loader. Put `core/target/geode-0.1.0.jar` on the classpath, or install
-`dev.sifr:geode:0.1.0` into your local Maven repository with `mvn install`.
+loader. Put `core/target/geode-0.1.1.jar` on the classpath, or install
+`dev.sifr:geode:0.1.1` into your local Maven repository with `mvn install`.
 
 ```java
 import static java.nio.charset.StandardCharsets.UTF_8;
@@ -113,8 +113,8 @@ public class Example {
 ```
 
 That program prints `world`. Compile it with
-`javac -cp core/target/geode-0.1.0.jar Example.java` and run it with
-`java -cp core/target/geode-0.1.0.jar:. Example`.
+`javac -cp core/target/geode-0.1.1.jar Example.java` and run it with
+`java -cp core/target/geode-0.1.1.jar:. Example`.
 
 Batches, snapshots and scans:
 
@@ -163,11 +163,11 @@ usage: geode DIRECTORY put KEY VALUE | get KEY | delete KEY | scan FROM TO | com
 ```
 
 ```sh
-java -jar core/target/geode-0.1.0.jar ./data put greeting hello
-java -jar core/target/geode-0.1.0.jar ./data get greeting     # hello
-java -jar core/target/geode-0.1.0.jar ./data scan a z         # hex entries
-java -jar core/target/geode-0.1.0.jar ./data delete greeting
-java -jar core/target/geode-0.1.0.jar ./data compact
+java -jar core/target/geode-0.1.1.jar ./data put greeting hello
+java -jar core/target/geode-0.1.1.jar ./data get greeting     # hello
+java -jar core/target/geode-0.1.1.jar ./data scan a z         # hex entries
+java -jar core/target/geode-0.1.1.jar ./data delete greeting
+java -jar core/target/geode-0.1.1.jar ./data compact
 ```
 
 `scan` prints keys and values as hexadecimal, from `FROM` inclusive to `TO`

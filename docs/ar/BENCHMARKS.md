@@ -18,7 +18,7 @@
 | JDK | OpenJDK 27.0.1.1 |
 | Maven | 3.10.0 |
 | البيانات | 20,000 مدخلة، مفاتيح 8 بايت، قيم 128 بايت |
-| البناء | `dev.sifr:geode:0.1.0`، من `mvn -q -Pbenchmarks -DskipTests package` |
+| البناء | `dev.sifr:geode:0.1.1`، من `mvn -q -Pbenchmarks -DskipTests package` |
 
 كان الجهاز ينفّذ عملًا آخر غير مرتبط أثناء التشغيل. JMH يبلّغ عن هامش خطأ،
 وأرقام سلسلة العمل عيّنة واحدة. اعتبر شكل النتائج هو النتيجة، لا آخر رقم.
@@ -30,7 +30,7 @@
 ```sh
 WORK="${TMPDIR:-/tmp}/geode-bench"
 mvn -q -Pbenchmarks -DskipTests package
-java -Djava.io.tmpdir=$WORK/tmp -jar benchmarks/target/geode-benchmarks-0.1.0.jar \
+java -Djava.io.tmpdir=$WORK/tmp -jar benchmarks/target/geode-benchmarks-0.1.1.jar \
   -f 2 -wi 3 -i 5 -w 1s -r 1s -p entries=10000 -rf text
 JAVA_TOOL_OPTIONS=-Djava.io.tmpdir=$WORK/tmp \
   bash bench/workload-matrix.sh $WORK/matrix 20000 20000 4000
