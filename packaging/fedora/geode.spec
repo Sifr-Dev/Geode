@@ -16,7 +16,7 @@
 %global debug_package %{nil}
 
 Name:           geode
-Version:        0.1.0
+Version:        0.1.1
 Release:        1%{?dist}
 Summary:        Embedded, crash-recoverable ordered byte-key/value store for Java
 
@@ -63,5 +63,9 @@ ln -s geode-%{version}.jar %{buildroot}%{_javadir}/geode/geode.jar
 %{_javadir}/geode/
 
 %changelog
+* Thu Dec 03 2026 Mohamed Salahy <mohamedsalahy@users.noreply.github.com> - 0.1.1-1
+- Release 0.1.1: release workflow, distribution packaging, Arabic
+  documentation and the rewritten documentation.
+
 * Thu Dec 03 2026 Mohamed Salahy <mohamedsalahy@users.noreply.github.com> - 0.1.0-1
 - Initial package.
