@@ -17,13 +17,13 @@
 
 maven.buildMavenPackage (finalAttrs: {
   pname = "geode";
-  version = "0.1.0";
+  version = "0.1.1";
 
   src = fetchFromGitHub {
     owner = "Sifr-Dev";
     repo = "Geode";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-OmAD4ock58ZKyB11S2tbeQihrXa4uvMfY4JJrpOdYWU=";
+    hash = "sha256-G9Ub61s8/rvzsSQ9JSb90CRM9zskbvmt+MAqVB3AxSY=";
   };
 
   # Hash of the Maven dependency closure. It is a placeholder until the first
