@@ -69,33 +69,47 @@ jobs:
       - name: Build and verify the library
         run: mvn -B verify
 
+      - name: Resolve the historical artifact name
+        id: artifact
+        run: |
+          set -euo pipefail
+          artifact="$(python3 -c 'import xml.etree.ElementTree as ET; ns="{http://maven.apache.org/POM/4.0.0}"; print(ET.parse("core/pom.xml").getroot().find(ns + "artifactId").text)')"
+          group="$(python3 -c 'import xml.etree.ElementTree as ET; ns="{http://maven.apache.org/POM/4.0.0}"; print(ET.parse("pom.xml").getroot().find(ns + "groupId").text)')"
+          package="$(printf '%s/%s' "${group//./\/}" "$artifact")"
+          echo "artifact=$artifact" >> "$GITHUB_OUTPUT"
+          echo "package=$package" >> "$GITHUB_OUTPUT"
+          echo "title=${artifact^}" >> "$GITHUB_OUTPUT"
+
       - name: The library jar holds the library and nothing else
         env:
           VERSION: ${{ steps.version.outputs.version }}
+          ARTIFACT: ${{ steps.artifact.outputs.artifact }}
+          PACKAGE: ${{ steps.artifact.outputs.package }}
         run: |
           set -euo pipefail
-          jar="core/target/geode-${VERSION}.jar"
+          jar="core/target/${ARTIFACT}-${VERSION}.jar"
           test -f "$jar"
           jar tf "$jar" \
-            | grep -vE '^(META-INF/.*|dev/|dev/sifr/|dev/sifr/geode/.*)$' > unexpected.txt || true
+            | grep -vE "^(META-INF/.*|${PACKAGE}/.*)$" > unexpected.txt || true
           if [ -s unexpected.txt ]; then
             echo "unexpected entries in the library jar:"
             cat unexpected.txt
             exit 1
           fi
-          if ! jar tf "$jar" | grep -q '^dev/sifr/geode/'; then
-            echo "the library jar has no dev/sifr/geode/ entries"
+          if ! jar tf "$jar" | grep -q "^${PACKAGE}/"; then
+            echo "the library jar has no ${PACKAGE}/ entries"
             exit 1
           fi
 
       - name: Collect the library jar and checksum
         env:
           VERSION: ${{ steps.version.outputs.version }}
+          ARTIFACT: ${{ steps.artifact.outputs.artifact }}
         run: |
           set -euo pipefail
           mkdir -p dist
-          cp "core/target/geode-${VERSION}.jar" "dist/geode-${VERSION}.jar"
-          (cd dist && sha256sum "geode-${VERSION}.jar" > SHA256SUMS)
+          cp "core/target/${ARTIFACT}-${VERSION}.jar" "dist/${ARTIFACT}-${VERSION}.jar"
+          (cd dist && sha256sum "${ARTIFACT}-${VERSION}.jar" > SHA256SUMS)
           cat dist/SHA256SUMS
 
       - name: Attach the jar and SHA256SUMS to the GitHub Release
@@ -103,13 +117,15 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
           VERSION: ${{ steps.version.outputs.version }}
+          ARTIFACT: ${{ steps.artifact.outputs.artifact }}
+          TITLE: ${{ steps.artifact.outputs.title }}
         run: |
           set -euo pipefail
           tag="${RELEASE_TAG}"
-          jar="dist/geode-${VERSION}.jar"
+          jar="dist/${ARTIFACT}-${VERSION}.jar"
           if gh release view "$tag" >/dev/null 2>&1; then
             gh release upload "$tag" "$jar" dist/SHA256SUMS --clobber
           else
-            gh release create "$tag" --title "Geode ${VERSION}" --generate-notes \
+            gh release create "$tag" --title "${TITLE} ${VERSION}" --generate-notes \
               "$jar" dist/SHA256SUMS
           fi
