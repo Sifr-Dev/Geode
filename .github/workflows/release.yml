@@ -90,7 +90,7 @@ jobs:
           jar="core/target/${ARTIFACT}-${VERSION}.jar"
           test -f "$jar"
           jar tf "$jar" \
-            | grep -vE "^(META-INF/.*|${PACKAGE}/.*)$" > unexpected.txt || true
+            | grep -vE "^(META-INF/.*|dev/|dev/sifr/|${PACKAGE}/.*)$" > unexpected.txt || true
           if [ -s unexpected.txt ]; then
             echo "unexpected entries in the library jar:"
             cat unexpected.txt
