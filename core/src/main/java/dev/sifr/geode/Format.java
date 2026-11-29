@@ -1,4 +1,4 @@
-package dev.sifr.strata;
+package dev.sifr.geode;
 
 import java.io.*;
 import java.nio.ByteBuffer;
@@ -12,14 +12,14 @@ import java.util.zip.CRC32;
 /** Versioned, little-endian records. Checksums detect corruption, not malicious writers. */
 final class Format {
     static final int VERSION = 1;
-    static final byte[] WAL_MAGIC = "STRWAL1\n".getBytes(StandardCharsets.US_ASCII);
-    static final byte[] SEGMENT_MAGIC = "STRSEG1\n".getBytes(StandardCharsets.US_ASCII);
-    static final byte[] MANIFEST_MAGIC = "STRMAN1\n".getBytes(StandardCharsets.US_ASCII);
+    static final byte[] WAL_MAGIC = "GEOWAL1\n".getBytes(StandardCharsets.US_ASCII);
+    static final byte[] SEGMENT_MAGIC = "GEOSEG1\n".getBytes(StandardCharsets.US_ASCII);
+    static final byte[] MANIFEST_MAGIC = "GEOMAN1\n".getBytes(StandardCharsets.US_ASCII);
     static final int MAX_FRAME_BYTES = 8 * 1024 * 1024 + 128;
 
     private Format() {}
 
-    static void validate(byte[] key, byte[] value, StrataOptions options) {
+    static void validate(byte[] key, byte[] value, GeodeOptions options) {
         Objects.requireNonNull(key, "key");
         if (key.length == 0) throw new IllegalArgumentException("keys must not be empty");
         if (key.length > options.maxKeyBytes()) throw new IllegalArgumentException("key exceeds configured byte limit");
@@ -155,7 +155,7 @@ final class Format {
         return 0;
     }
 
-    static NavigableMap<ByteKey, byte[]> readSegment(Path path, StrataOptions options) throws IOException {
+    static NavigableMap<ByteKey, byte[]> readSegment(Path path, GeodeOptions options) throws IOException {
         if (!Files.exists(path)) return new TreeMap<>();
         long maximumBytes = Math.addExact(Math.multiplyExact(options.maxLiveBytes(), 9), 16);
         if (Files.size(path) > maximumBytes) throw new IOException("segment exceeds configured physical bounds");

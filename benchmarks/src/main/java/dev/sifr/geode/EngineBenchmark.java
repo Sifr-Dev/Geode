@@ -1,4 +1,4 @@
-package dev.sifr.strata;
+package dev.sifr.geode;
 
 import org.openjdk.jmh.annotations.*;
 import org.openjdk.jmh.infra.Blackhole;
@@ -20,15 +20,15 @@ public class EngineBenchmark {
     @Param({"FLUSH_ONLY", "SYNC"})
     String durability;
 
-    Strata db;
+    Geode db;
     Path directory;
     byte[][] keys;
 
     @Setup(Level.Trial)
     public void setup() throws IOException {
-        directory = Files.createTempDirectory("strata-jmh");
-        db = Strata.open(StrataOptions.builder(directory)
-                .durability(StrataOptions.Durability.valueOf(durability)).build());
+        directory = Files.createTempDirectory("geode-jmh");
+        db = Geode.open(GeodeOptions.builder(directory)
+                .durability(GeodeOptions.Durability.valueOf(durability)).build());
         keys = new byte[entries][];
         for (int i = 0; i < entries; i++) {
             keys[i] = String.format(Locale.ROOT, "%08d", i).getBytes(java.nio.charset.StandardCharsets.US_ASCII);
@@ -44,8 +44,8 @@ public class EngineBenchmark {
     }
     @Benchmark public void getExisting(Blackhole sink) throws IOException { sink.consume(db.get(keys[entries / 2])); }
     @Benchmark public void getMissing(Blackhole sink) throws IOException { sink.consume(db.get(new byte[]{127})); }
-    @Benchmark public Strata putSmall() throws IOException { db.put(keys[0], new byte[128]); return db; }
-    @Benchmark public Strata writeBatch() throws IOException {
+    @Benchmark public Geode putSmall() throws IOException { db.put(keys[0], new byte[128]); return db; }
+    @Benchmark public Geode writeBatch() throws IOException {
         List<Mutation> batch = new ArrayList<>();
         for (int i = 0; i < 100; i++) batch.add(Mutation.put(keys[i], new byte[128]));
         db.write(batch); return db;
@@ -55,5 +55,5 @@ public class EngineBenchmark {
             int count = 0; while (scan.next()) { sink.consume(scan.entry()); count++; } return count;
         }
     }
-    @Benchmark public Strata compact() throws IOException { db.compact(); return db; }
+    @Benchmark public Geode compact() throws IOException { db.compact(); return db; }
 }

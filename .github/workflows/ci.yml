@@ -7,7 +7,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: strata-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  group: geode-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 jobs:
   test:
@@ -24,6 +24,6 @@ jobs:
           java-version: ${{ matrix.java }}
           cache: maven
       - run: mvn --batch-mode --no-transfer-progress clean verify
-      - run: java -jar core/target/strata-0.1.0.jar "$RUNNER_TEMP/strata-smoke" put ci works
-      - run: test "$(java -jar core/target/strata-0.1.0.jar "$RUNNER_TEMP/strata-smoke" get ci)" = works
-      - run: java -jar benchmarks/target/strata-benchmarks-0.1.0.jar -l
+      - run: java -jar core/target/geode-0.1.0.jar "$RUNNER_TEMP/geode-smoke" put ci works
+      - run: test "$(java -jar core/target/geode-0.1.0.jar "$RUNNER_TEMP/geode-smoke" get ci)" = works
+      - run: java -jar benchmarks/target/geode-benchmarks-0.1.0.jar -l

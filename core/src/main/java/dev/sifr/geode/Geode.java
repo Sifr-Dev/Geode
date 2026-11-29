@@ -1,17 +1,17 @@
-package dev.sifr.strata;
+package dev.sifr.geode;
 
 import java.io.IOException;
 import java.nio.file.Path;
 import java.util.Optional;
 
 /** A single-writer, concurrent-reader ordered persistent key-value store. */
-public interface Strata extends AutoCloseable {
-    static Strata open(Path directory) throws IOException {
-        return StrataEngine.open(StrataOptions.builder(directory).build());
+public interface Geode extends AutoCloseable {
+    static Geode open(Path directory) throws IOException {
+        return GeodeEngine.open(GeodeOptions.builder(directory).build());
     }
 
-    static Strata open(StrataOptions options) throws IOException {
-        return StrataEngine.open(options);
+    static Geode open(GeodeOptions options) throws IOException {
+        return GeodeEngine.open(options);
     }
 
     /** Returns a detached value, never a view into reusable internal buffers. */
