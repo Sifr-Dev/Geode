@@ -1,7 +1,9 @@
 package dev.sifr.geode;
 
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.io.TempDir;
+import java.io.IOException;
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
 import java.nio.charset.StandardCharsets;
@@ -19,7 +21,10 @@ import static org.junit.jupiter.api.Assertions.*;
  * final append is discarded, damage inside written data stays fatal.
  */
 class WalRecoveryFaultTest {
-    @TempDir Path temp;
+    Path temp;
+
+    @BeforeEach void createStore() throws IOException { temp = TestDirectory.create(); }
+    @AfterEach void deleteStore() { TestDirectory.delete(temp); }
     static byte[] b(String value) { return value.getBytes(StandardCharsets.UTF_8); }
     static String s(byte[] value) { return new String(value, StandardCharsets.UTF_8); }
 
