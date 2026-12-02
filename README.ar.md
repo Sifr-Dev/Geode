@@ -376,10 +376,10 @@ JDK وGC وحجم الكومة ونظام الملفات ووضع المتانة
 
 ## لغات التوثيق
 
-- الإنجليزية: هذا الملف
-- العربية: [README.ar.md](README.ar.md)، [docs/ar/FORMAT.md](docs/ar/FORMAT.md)،
-  [docs/ar/ENGINEERING.md](docs/ar/ENGINEERING.md)،
-  [docs/ar/decisions/0001-storage-model.md](docs/ar/decisions/0001-storage-model.md)
+- العربية: هذا الملف
+- الإنجليزية: [README.md](README.md)، [docs/FORMAT.md](docs/FORMAT.md)،
+  [docs/ENGINEERING.md](docs/ENGINEERING.md)،
+  [docs/decisions/0001-storage-model.md](docs/decisions/0001-storage-model.md)
 
 ## الترخيص
 
