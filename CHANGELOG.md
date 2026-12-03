@@ -3,6 +3,37 @@
 All notable changes to Geode are recorded here. The format follows Keep a
 Changelog, and the project uses semantic versioning.
 
+## 0.1.1 - 2026-12-03
+
+Release plumbing and documentation for the 0.1.0 engine. The storage format
+and the public API are unchanged, so 0.1.1 is a drop-in replacement.
+
+### Added
+
+- A tag-driven release workflow (`v*`) that checks the tag against the project
+  version, verifies the library, confirms the jar contains only
+  `dev/sifr/geode/**`, and attaches `geode-<version>.jar` and `SHA256SUMS` to
+  the GitHub Release.
+- Distribution packaging for Debian, Fedora, openSUSE, Gentoo and Nix, each
+  pinned to the published `v0.1.1` tag tarball.
+- Deep Arabic editions of the architecture, format, verification, benchmark and
+  limit documents alongside the English ones.
+- Recovery evidence: the crash test and the torn-append fault test are
+  documented, with the measured 42.7 ms recovery after a `SIGKILL` over 5,000
+  entries.
+- Benchmark evidence: JMH point-operation numbers and the end-to-end Geode
+  versus SQLite workload matrix, with the machine and commands recorded so the
+  run can be repeated.
+
+### Changed
+
+- Rewrote the README and the documentation set for release: architecture,
+  on-disk format, verification, benchmarks, limits and contribution guidance.
+- The measurement harness now builds only under the `benchmarks` profile, so the
+  default reactor produces the library and nothing else.
+- Test scratch stores live under the build directory instead of the platform
+  temporary directory.
+
 ## 0.1.0 - 2026-12-02
 
 First release.

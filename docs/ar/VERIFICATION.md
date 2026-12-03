@@ -81,16 +81,16 @@ XFS) يُبلّغ كلا الإصدارين عن `BUILD SUCCESS` مع 23 اخت�
 
 ## اختبار سطر الأوامر
 
-نُفّذ على `core/target/geode-0.1.0.jar`:
+نُفّذ على `core/target/geode-0.1.1.jar`:
 
 <div dir="ltr" align="left">
 
 ```sh
-java -jar core/target/geode-0.1.0.jar ./data put greeting hello
-java -jar core/target/geode-0.1.0.jar ./data get greeting
-java -jar core/target/geode-0.1.0.jar ./data scan a z
-java -jar core/target/geode-0.1.0.jar ./data compact
-java -jar core/target/geode-0.1.0.jar ./data get greeting
+java -jar core/target/geode-0.1.1.jar ./data put greeting hello
+java -jar core/target/geode-0.1.1.jar ./data get greeting
+java -jar core/target/geode-0.1.1.jar ./data scan a z
+java -jar core/target/geode-0.1.1.jar ./data compact
+java -jar core/target/geode-0.1.1.jar ./data get greeting
 ```
 
 </div>
@@ -134,9 +134,9 @@ hello
 ```sh
 WORK="${TMPDIR:-/tmp}/geode-bench"
 mvn -q -Pbenchmarks -DskipTests package
-java -cp benchmarks/target/geode-benchmarks-0.1.0.jar dev.sifr.geode.WorkloadRunner \
+java -cp benchmarks/target/geode-benchmarks-0.1.1.jar dev.sifr.geode.WorkloadRunner \
   geode fill $WORK/crash 5000 SYNC
-java -cp benchmarks/target/geode-benchmarks-0.1.0.jar dev.sifr.geode.RecoveryRunner \
+java -cp benchmarks/target/geode-benchmarks-0.1.1.jar dev.sifr.geode.RecoveryRunner \
   crash $WORK/crash 5000 200
 ```
 
