@@ -26,13 +26,11 @@ maven.buildMavenPackage (finalAttrs: {
     hash = "sha256-G9Ub61s8/rvzsSQ9JSb90CRM9zskbvmt+MAqVB3AxSY=";
   };
 
-  # Hash of the Maven dependency closure. It is a placeholder until the first
-  # build on a machine with a writable Nix store reports the real value:
+  # Hash of the Maven dependency closure, resolved by nixpkgs' Maven 3.9
+  # build helper. Refresh it after a dependency or Maven bump with
   #
   #   nix-build packaging/nix 2>&1 | grep 'got:'
-  #
-  # then replace this line with that hash.
-  mvnHash = lib.fakeHash;
+  mvnHash = "sha256-aD2YbLIxvnM6hRRmG8bMHf9xc47OrCfwNI2y2SJCtQU=";
 
   mvnJdk = jdk25;
   mvnParameters = "-Dmaven.test.skip=true";
