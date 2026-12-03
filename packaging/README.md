@@ -100,7 +100,7 @@ nix-build packaging/nix 2>&1 | grep 'got:'
 
 ## Verified, and what is not
 
-Verified on this host (Arch Linux, JDK 27, Maven 3.10, rpm 6.0, dpkg 1.22):
+Verified on this host (Arch Linux, JDK 27, Maven 3.10, rpm 6.0.1, dpkg 1.23.11):
 
 - Debian: `dpkg-deb -c` and `dpkg-deb -I` show the expected tree and control
   fields (`geode 0.1.1-1`, `all`, MIT, `/usr/share/java/geode/`). The package
