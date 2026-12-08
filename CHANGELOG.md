@@ -34,7 +34,7 @@ and the public API are unchanged, so 0.1.1 is a drop-in replacement.
 - Test scratch stores live under the build directory instead of the platform
   temporary directory.
 
-## 0.1.0 - 2025-05-09
+## 0.1.0 - 2025-01-06
 
 First release.
 
