@@ -120,7 +120,7 @@ One explicit compaction of 20,000 live entries:
 Geode is slower because it writes the complete sorted state, forces it, and
 forces the new log and the directory. SQLite `VACUUM` rewrites its file with
 its own batching. Repeated compaction is not a free operation in either engine,
-and in Geode it also grows the directory; see [LIMITS.md](LIMITS.md).
+and in Geode it also grows the directory; see .
 
 ## Recovery
 

@@ -70,7 +70,7 @@ u32 crc32              of the payloadLength field and the payload
 
 تُقارن بصمة `CRC-32` للمقطع المثبَّت بقيمة البيان عند الفتح. الاختلاف يفشل
 الفتح بـ `segment identity does not match committed manifest`. وملفات الأجيال
-القديمة محتفظ بها؛ انظر [LIMITS.md](LIMITS.md).
+القديمة محتفظ بها؛ انظر .
 
 قارئ الإصدار 1 يرفض أي سحر آخر وأي طول مشوّه. لا يوجد ترحيل تلقائي.
 

@@ -192,19 +192,6 @@ bulk loader.
 - **No encryption or authentication.** Protect the directory with file
   permissions. CRC-32 detects accidental corruption, not tampering.
 
-## Limits
-
-The full list is in [docs/LIMITS.md](docs/LIMITS.md). The ones that decide
-whether Geode fits:
-
-- the live data set is held in memory, bounded by `maxLiveBytes` (16 MiB by
-  default);
-- compaction rewrites the whole live set and blocks writers while it runs;
-- old generations are retained, so every open and every compaction adds a
-  segment and a 1 MiB WAL to the directory;
-- durability depends on a filesystem that supports atomic rename and directory
-  force, and on a device that honours its cache flush.
-
 ## Documentation
 
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): log structure, recovery,
@@ -214,7 +201,6 @@ whether Geode fits:
   run them.
 - [docs/BENCHMARKS.md](docs/BENCHMARKS.md): measured throughput and latency on
   this machine.
-- [docs/LIMITS.md](docs/LIMITS.md): the operating envelope.
 - [CHANGELOG.md](CHANGELOG.md): release history.
 
 <p align="center"><picture><source media="(prefers-color-scheme: light)" srcset="assets/brand/lockup-horizontal-light.svg"><img src="assets/brand/lockup-horizontal-dark.svg" alt="Sifr" width="240"></picture><br><sub><a href="https://sifr.is-a.dev/p/geode/">Geode</a> · part of <a href="https://sifr.is-a.dev">Sifr</a> · <a href="assets/brand/README.md">Brand assets</a></sub></p>

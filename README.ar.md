@@ -194,18 +194,6 @@ java -jar core/target/geode-0.1.1.jar ./data compact
 - **لا تشفير ولا توثيق.** احمِ المجلد بأذونات الملفات. `CRC-32` يكشف التلف
   العارض، لا العبث.
 
-## الحدود
-
-القائمة الكاملة في [docs/ar/LIMITS.md](docs/ar/LIMITS.md). أما التي تحدد ملاءمة
-Geode فهي:
-
-- مجموعة البيانات الحيّة في الذاكرة، بحد `maxLiveBytes` افتراضي قدره 16 MiB؛
-- الضغط يعيد كتابة الحالة الحيّة كاملة ويحجب الكتّاب أثناء عمله؛
-- الأجيال القديمة محتفظ بها، فكل فتح وكل ضغط يضيف مقطعًا وسجلًا بحجم 1 MiB إلى
-  المجلد؛
-- المتانة تعتمد على نظام ملفات يدعم إعادة التسمية الذرّية ودفع المجلد، وعلى
-  جهاز يحترم دفع مخزنه المؤقت.
-
 ## التوثيق
 
 - [docs/ar/ARCHITECTURE.md](docs/ar/ARCHITECTURE.md): بنية السجل والاستعادة
@@ -216,7 +204,6 @@ Geode فهي:
   تشغّلها.
 - [docs/ar/BENCHMARKS.md](docs/ar/BENCHMARKS.md): معدلات النقل والزمن المقاسة
   على هذا الجهاز.
-- [docs/ar/LIMITS.md](docs/ar/LIMITS.md): حدود التشغيل.
 - [CHANGELOG.md](CHANGELOG.md): سجل الإصدارات.
 
 <p align="center"><picture><source media="(prefers-color-scheme: light)" srcset="assets/brand/lockup-horizontal-light.svg"><img src="assets/brand/lockup-horizontal-dark.svg" alt="Sifr" width="240"></picture><br><sub><a href="https://sifr.is-a.dev/p/geode/">Geode</a> · part of <a href="https://sifr.is-a.dev">Sifr</a> · <a href="assets/brand/README.md">Brand assets</a></sub></p>
