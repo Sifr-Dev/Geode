@@ -70,7 +70,7 @@ a generation the manifest does not name is ignored.
 The committed segment's CRC-32 identity is checked against the manifest at
 open. A mismatch fails the open with
 `segment identity does not match committed manifest`. Old generation files are
-retained; see [LIMITS.md](LIMITS.md).
+retained; see .
 
 Version 1 readers reject any other magic and any malformed length. There is no
 automatic migration.
