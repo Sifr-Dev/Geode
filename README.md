@@ -203,7 +203,7 @@ bulk loader.
   this machine.
 - [CHANGELOG.md](CHANGELOG.md): release history.
 
-<p align="center"><picture><source media="(prefers-color-scheme: light)" srcset="assets/brand/lockup-horizontal-light.svg"><img src="assets/brand/lockup-horizontal-dark.svg" alt="Sifr" width="240"></picture><br><sub><a href="https://sifr.is-a.dev/p/geode/">Geode</a> · part of <a href="https://sifr.is-a.dev">Sifr</a> · <a href="assets/brand/README.md">Brand assets</a></sub></p>
+<p align="center"><picture><source media="(prefers-color-scheme: light)" srcset="assets/brand/lockup-horizontal-light.svg"><img src="assets/brand/lockup-horizontal-dark.svg" alt="Sifr" width="240"></picture><br><sub><a href="https://salahi.dev/work/geode">Geode</a> · part of <a href="https://salahi.dev">Sifr</a> · <a href="assets/brand/README.md">Brand assets</a></sub></p>
 
 ## License
 

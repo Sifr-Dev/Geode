@@ -1,7 +1,7 @@
 Source: geode
 Section: java
 Priority: optional
-Maintainer: Mohamed Salahy <mohamedsalahy@users.noreply.github.com>
+Maintainer: Mohamed Abdullah Salahi <mohamedsalahy@users.noreply.github.com>
 Build-Depends: debhelper-compat (= 13),
                default-jdk-headless (>= 25) | openjdk-25-jdk-headless,
                maven

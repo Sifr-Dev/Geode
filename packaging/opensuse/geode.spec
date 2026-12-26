@@ -63,9 +63,9 @@ ln -s geode-%{version}.jar %{buildroot}%{_javadir}/geode/geode.jar
 %{_javadir}/geode/
 
 %changelog
-* Thu Dec 03 2026 Mohamed Salahy <mohamedsalahy@users.noreply.github.com> - 0.1.1-0
+* Thu Dec 03 2026 Mohamed Abdullah Salahi <mohamedsalahy@users.noreply.github.com> - 0.1.1-0
 - Release 0.1.1: release workflow, distribution packaging, Arabic
   documentation and the rewritten documentation.
 
-* Thu Dec 03 2026 Mohamed Salahy <mohamedsalahy@users.noreply.github.com> - 0.1.0-0
+* Thu Dec 03 2026 Mohamed Abdullah Salahi <mohamedsalahy@users.noreply.github.com> - 0.1.0-0
 - Initial package.
